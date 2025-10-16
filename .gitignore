@@ -1,0 +1,12 @@
+*.bbl
+*.blg
+*.pdf
+*.toc
+config.json
+README.html
+bin/
+lib/
+lib64
+pyvenv.cfg
+share/
+.ipynb_checkpoints

@@ -1,0 +1,13 @@
+RMC problem,DFA Size,Mean learning time,Membership queries,Equivalence queries
+mux-array,3.0,0.500,161.000,3.000
+bakery,4.4,0.328,112.000,7.300
+herman-ring,2.0,0.009,5.000,1.000
+coffee-can-v2,3.0,0.068,38.000,7.200
+equi-dist,4.0,5.545,58.000,787.200
+herman-linear,2.0,0.011,5.000,2.000
+LR-philo,2.0,0.034,30.000,3.800
+Israeli-Jalfon,2.0,0.027,11.000,5.000
+Burns,3.0,1.051,143.000,47.200
+resource-allocator,4.0,0.148,71.000,3.000
+Lehmann-Rabin,6.6,112.905,377.000,2966.300
+coffee-can,3.2,0.210,67.000,9.300

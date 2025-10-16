@@ -1,0 +1,4 @@
+# hello
+var2 P,Q;
+#export("test.dfa", P sub Q);
+P sub Q;

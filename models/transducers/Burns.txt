@@ -1,0 +1,237 @@
+// Burns.txt
+// This is the transducer model given in Nilsson's thesis and
+// Abdulla's Regular Model Checking without Transducers
+
+// At least two processes
+Initial {
+    init: s0;
+
+    s0 -> s1 A;
+    s1 -> s2 A;
+    s2 -> s2 A;
+
+    accepting: s2;
+}
+
+closedUnderTransitions;
+
+Transition {
+    init: s0;
+
+    s0 -> t1;
+
+    // t1 of monotonic paper
+    t1 -> t1;
+
+    t1 -> t1 A/A;
+    t1 -> t1 B/B;
+    t1 -> t1 C/C;
+    t1 -> t1 D/D;
+    t1 -> t1 E/E;
+    t1 -> t1 Y/Y;
+    t1 -> t1 X/X;
+    t1 -> t1 V/V;
+
+    t1 -> t11 Y/B;
+    t1 -> t11 A/B;
+
+    t11 -> t11 A/A;
+    t11 -> t11 B/B;
+    t11 -> t11 C/C;
+    t11 -> t11 D/D;
+    t11 -> t11 E/E;
+    t11 -> t11 Y/Y;
+    t11 -> t11 X/X;
+    t11 -> t11 V/V;
+
+    s0 -> t3;
+
+    t3 -> t3 A/A;
+    t3 -> t3 B/B;
+    t3 -> t3 C/C;
+    t3 -> t3 D/D;
+    t3 -> t3 E/E;
+
+    t3 -> t31 X/C;
+    t3 -> t31 B/C;
+
+    t31 -> t31 Y/Y;
+    t31 -> t31 X/X;
+    t31 -> t31 V/V;
+    t31 -> t31 A/A;
+    t31 -> t31 B/B;
+    t31 -> t31 C/C;
+    t31 -> t31 D/D;
+    t31 -> t31 E/E;
+
+    t3 -> t2 Y/Y;
+    t3 -> t2 X/X;
+    t3 -> t2 C/C;
+    t3 -> t2 V/V;
+    t3 -> t2 B/B;
+
+    t2 -> t2 Y/Y;
+    t2 -> t2 X/X;
+    t2 -> t2 V/V;
+    t2 -> t2 B/B;
+    t2 -> t2 A/A;
+    t2 -> t2 C/C;
+    t2 -> t2 D/D;
+    t2 -> t2 E/E;
+
+    t2 -> t21 X/Y;
+    t2 -> t21 B/A;
+
+    t21 -> t21 Y/Y;
+    t21 -> t21 X/X;
+    t21 -> t21 C/C;
+    t21 -> t21 V/V;
+    t21 -> t21 A/A;
+    t21 -> t21 B/B;
+    t21 -> t21 D/D;
+    t21 -> t21 E/E;
+
+    // t4
+    s0 -> t4;
+
+    t4 -> t4 Y/Y;
+    t4 -> t4 X/X;
+    t4 -> t4 V/V;
+    t4 -> t4 B/B;
+    t4 -> t4 A/A;
+    t4 -> t4 D/D;
+    t4 -> t4 E/E;
+
+    t4 -> t41 C/V;
+
+    t41 -> t41 Y/Y;
+    t41 -> t41 X/X;
+    t41 -> t41 C/C;
+    t41 -> t41 V/V;
+    t41 -> t41 B/B;
+    t41 -> t41 A/A;
+    t41 -> t41 D/D;
+    t41 -> t41 E/E;
+
+    s0 -> t6;
+
+    t6 -> t6 A/A;
+    t6 -> t6 B/B;
+    t6 -> t6 C/C;
+    t6 -> t6 D/D;
+    t6 -> t6 E/E;
+
+    t6 -> t61 V/B;
+    t6 -> t61 D/E;
+
+    t61 -> t61 Y/Y;
+    t61 -> t61 X/X;
+    t61 -> t61 C/C;
+    t61 -> t61 V/V;
+    t61 -> t61 B/B;
+    t61 -> t61 A/A;
+    t61 -> t61 B/B;
+    t61 -> t61 D/D;
+    t61 -> t61 E/E;
+
+    t6 -> t5 Y/Y;
+    t6 -> t5 X/X;
+    t6 -> t5 C/C;
+    t6 -> t5 V/V;
+    t6 -> t5 B/B;
+
+    t5 -> t5 Y/Y;
+    t5 -> t5 X/X;
+    t5 -> t5 C/C;
+    t5 -> t5 V/V;
+    t5 -> t5 B/B;
+    t5 -> t5 A/A;
+    t5 -> t5 B/B;
+    t5 -> t5 D/D;
+    t5 -> t5 E/E;
+
+    t5 -> t51 V/Y;
+    t5 -> t51 D/A;
+
+    t51 -> t51 Y/Y;
+    t51 -> t51 X/X;
+    t51 -> t51 V/V;
+    t51 -> t51 B/B;
+    t51 -> t51 A/A;
+    t51 -> t51 B/B;
+    t51 -> t51 C/C;
+    t51 -> t51 D/D;
+    t51 -> t51 E/E;
+
+    // t7
+    s0 -> t7;
+
+    t7 -> t7 Y/Y;
+    t7 -> t7 X/X;
+    t7 -> t7 C/C;
+    t7 -> t7 V/V;
+    t7 -> t7 B/B;
+    t7 -> t7 A/A;
+    t7 -> t7 D/D;
+    t7 -> t7 E/E;
+
+    t7 -> t71 B/N;
+    t7 -> t71 E/F;
+
+    t71 -> t71 A/A;
+    t71 -> t71 B/B;
+    t71 -> t71 C/C;
+    t71 -> t71 D/D;
+    t71 -> t71 E/E;
+
+
+    accepting: t11, t21, t31, t41, t51, t61, t71;
+}
+
+// two processes in the CS
+Bad {
+    init: s0;
+
+    s0 -> s0 A;
+    s0 -> s0 B;
+    s0 -> s0 C;
+    s0 -> s0 D;
+    s0 -> s0 E;
+    s0 -> s0 Y;
+    s0 -> s0 X;
+    s0 -> s0 C;
+    s0 -> s0 V;
+    s0 -> s0 B;
+
+    s0 -> s1 F;
+    s0 -> s1 N;
+
+    s1 -> s1 A;
+    s1 -> s1 B;
+    s1 -> s1 C;
+    s1 -> s1 D;
+    s1 -> s1 E;
+    s1 -> s1 Y;
+    s1 -> s1 X;
+    s1 -> s1 C;
+    s1 -> s1 V;
+    s1 -> s1 B;
+
+    s1 -> s2 F;
+    s1 -> s2 N;
+
+    s2 -> s2 A;
+    s2 -> s2 B;
+    s2 -> s2 C;
+    s2 -> s2 D;
+    s2 -> s2 E;
+    s2 -> s2 F;
+    s2 -> s2 Y;
+    s2 -> s2 X;
+    s2 -> s2 C;
+    s2 -> s2 V;
+    s2 -> s2 B;
+    s2 -> s2 N;
+
+    accepting: s2;
+}

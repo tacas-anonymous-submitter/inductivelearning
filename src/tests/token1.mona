@@ -1,0 +1,62 @@
+
+/**
+Token passing protocol for mutual exclusion.
+
+Initially there are two tokens at even distance from each other.
+They move synchronously, in opposite direction.
+The verification task checks that they never collide (end up in the same
+location).
+*/
+
+# Is i=j mod 2 ? A shortcut
+pred evenspace(var1 i, var1 j) =
+    ex2 Even:
+        min {i, j} in Even &
+        max {i, j} in Even &
+        (all1 k: (k <= i | k <= j) => (k in Even <=> (k+1) notin Even))
+;
+
+
+/**
+System definition
+*/
+pred transition(var2 T,var2 T') = 
+    ex1 i, j: i ~= j & j > 0 &
+    i in T & j in T &
+    T'=T\ {i,j} union {i+1,j-1}
+;
+pred initial(var2 T) = 
+    ex1 n: n>0 & T={0,n} & evenspace(0,n)
+;
+
+pred bad(var2 T) = 
+    empty(T)
+;
+
+
+
+#var2 T,T';
+#export("token1.tr.dfa", transition(T,T'));
+
+/** Safety definition
+*/
+pred inv_bad(var2 T) = 
+true;
+
+pred inv_bad2(var2 T) = 
+  ex1 i,j: T={i,j} & i ~= j
+;
+pred inv(var2 T) = 
+  ex1 i,j: T={i,j} & evenspace(i,j)
+;
+
+pred Safety() =
+all2 T,T':
+  (
+    (initial(T) => inv(T))
+    & (inv(T) => ~bad(T)) 
+    &
+    (transition(T,T') & inv(T) => inv(T'))
+  );
+
+Safety();

@@ -1,0 +1,23 @@
+MONA DFA
+number of variables: 2
+variables: P Q
+orders: 2 2
+states: 3
+initial: 0
+bdd nodes: 12
+final: 0 1 0
+behaviour: 3 6 9
+bdd:
+ -1 0 0
+ -1 1 0
+ -1 2 0
+ 0 4 5
+ 1 1 1
+ 1 1 1
+ 0 7 8
+ 1 1 1
+ 1 2 1
+ 0 10 11
+ 1 2 2
+ 1 2 2
+end

@@ -1,0 +1,67 @@
+// A at left, B at right, odd number of x
+Initial {
+    init: s0;
+
+    s0 -> s1 A;
+    s1 -> s2 x;
+    s2 -> s1 x;
+    s2 -> s3 B
+
+    accepting: s3;
+}
+
+Transition {
+    init: s0
+
+    // Idle
+    s0 -> s0 A/A;
+    s0 -> s0 x/x;
+    s0 -> s0 B/B;
+
+    // Move right direction, AB cross
+    s0 -> s1 A/B;
+    s1 -> e B/A;
+
+    // Move reverse direction, AB cross
+    //s0 -> s2 B/A;
+    //s2 -> e A/B;
+
+    // Move right direction, A first
+    s0 -> s3 A/x;
+    s3 -> s4 x/A;
+    s4 -> s4 x/x;
+    s4 -> s5 x/B;
+    s5 -> e B/x;
+
+    // Move reverse direction, A first
+    //s0 -> s6 x/A;
+    //s6 -> s7 A/x;
+    //s7 -> s7 x/x;
+    //s7 -> s8 B/x;
+    //s8 -> e x/B;
+
+    // Move right direction, B first
+    s0 -> s9 x/B;
+    s9 -> s10 B/x;
+    s10 -> s10 x/x;
+    s10 -> s11 A/x;
+    s11 -> e x/A;
+
+    // Idle after move
+    e -> e A/A;
+    e -> e x/x;
+    e -> e B/B;
+
+    accepting: s0, e;
+}
+
+// B at left, A at right
+Bad {
+    init: s0;
+
+    s0 -> s1 B;
+    s1 -> s1 x;
+    s1 -> s2 A;
+
+    accepting: s2;
+}

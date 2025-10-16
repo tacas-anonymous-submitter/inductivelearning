@@ -1,0 +1,3 @@
+[submodule "models/MWSKF23"]
+	path = models/MWSKF23
+	url = https://github.com/cornell-pl/nerode-public
